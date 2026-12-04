@@ -43,11 +43,14 @@ dev = [
 [project.urls]
 homepage = "https://github.com/Preocts/trackbear-cli"
 
-# [project.scripts]
-# python-src-example = "trackbear_cli.sample:main"
+[project.scripts]
+tb = "trackbear_cli.main:main"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.uv]
+exclude-newer = "P7D"
 
 [tool.black]
 line-length = 100
