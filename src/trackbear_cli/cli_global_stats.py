@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 
 import cyclopts
 from trackbear_api import TrackBearClient
@@ -26,9 +27,9 @@ def total(start_date: str | None = None, end_date: str | None = None) -> int:
     """
     try:
         if start_date:
-            datetime.date.fromisoformat(start_date)
+            _ = datetime.date.fromisoformat(start_date)
         if end_date:
-            datetime.date.fromisoformat(end_date)
+            _ = datetime.date.fromisoformat(end_date)
 
     except ValueError:
         print("Invalid date provided.")
@@ -46,6 +47,6 @@ def total(start_date: str | None = None, end_date: str | None = None) -> int:
         return 1
 
     else:
-        print(result)
+        print(json.dumps(result))
 
     return 0

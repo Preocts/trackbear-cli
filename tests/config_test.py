@@ -10,6 +10,10 @@ from tests.conftest import MOCK_CONFIG_NAME
 from tests.conftest import MOCK_DEFAULT_CONFIG
 from trackbear_cli import config as config
 
+DEFAULT_CONFIG = {
+    "auth_token": "",
+}
+
 
 def test_load_creates_file(
     monkeypatch: pytest.MonkeyPatch,
@@ -28,7 +32,7 @@ def test_load_creates_file(
 
     assert filepath.exists()
     contents = json.load(filepath.open())
-    assert contents == config._DEFAULT_CONFIG
+    assert contents == DEFAULT_CONFIG
 
 
 def test_validation_of_auth_token_string(
@@ -37,7 +41,7 @@ def test_validation_of_auth_token_string(
 ) -> None:
     """Loading without an existing file should create that file."""
     badconfig = copy.deepcopy(MOCK_DEFAULT_CONFIG)
-    badconfig["auth_token"] = 123  # type: ignore
+    badconfig["auth_token"] = 123  # pyright:ignore[reportArgumentType]
     filepath = tmp_path / MOCK_CONFIG_NAME
     json.dump(badconfig, filepath.open("w", encoding="utf-8"), indent=2)
     monkeypatch.setattr(config, "_FILEPATH", filepath)

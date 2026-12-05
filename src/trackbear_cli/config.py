@@ -36,7 +36,8 @@ class Config:
 
     def _validate_values(self) -> None:
         """Validates all loaded values of the config, raises ValueError when needed."""
-        if not isinstance(self.auth_token, str):
+        # TODO: Replace this with attrs or pydantic
+        if not isinstance(self.auth_token, str):  # pyright:ignore[reportUnnecessaryIsInstance]
             msg = "The TrackBear Auth token must be a string value."
             raise ValueError(msg)
 
