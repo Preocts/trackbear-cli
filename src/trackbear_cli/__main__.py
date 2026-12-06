@@ -12,8 +12,8 @@ def main(tokens: list[str] | None = None) -> int:
     """Main CLI entry point."""
     app = cyclopts.App()
     # TODO: Create a loader for these
-    _ = app.command(cli_auth.commands)
-    _ = app.command(cli_global_stats.commands)
+    app.command(cli_auth.commands)
+    app.command(cli_global_stats.commands)
 
     return app(tokens=tokens, result_action="return_value")
 

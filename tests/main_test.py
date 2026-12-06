@@ -9,13 +9,13 @@ def test_main(capsys: pytest.CaptureFixture[str]) -> None:
     """Test the primary entry of the CLI."""
     expected_start = "Usage:"
 
-    _ = main.main(["--help"])
+    main.main(["--help"])
     output = capsys.readouterr()
 
     assert output.out.startswith(expected_start)
 
 
-def test_main_error() -> None:
+def test_main_error(capsys: pytest.CaptureFixture[str]) -> None:
     """Test the primary entry of the CLI."""
     with pytest.raises(SystemExit):
-        _ = main.main(["invalid command"])
+        main.main(["invalid command"])
