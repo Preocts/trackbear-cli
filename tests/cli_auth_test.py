@@ -11,6 +11,7 @@ def test_save_cli_success(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test the CLI command for a success."""
+    # pyrefly: ignore[implicit-any-lambda]
     monkeypatch.setattr(auth, "save", lambda token: True)
 
     result = cli_auth.commands("save thisismebreathing", result_action="return_value")
@@ -24,6 +25,7 @@ def test_save_cli_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test the CLI command for a failure."""
+    # pyrefly: ignore[implicit-any-lambda]
     monkeypatch.setattr(auth, "save", lambda token: False)
 
     result = cli_auth.commands("save thisismebreathing", result_action="return_value")

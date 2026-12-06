@@ -6,8 +6,8 @@ import pathlib
 
 import pytest
 
-from tests.conftest import MOCK_CONFIG_NAME
-from tests.conftest import MOCK_DEFAULT_CONFIG
+from tests.conftest import MOCK_CONFIG_NAME  # pyrefly: ignore[missing-import]
+from tests.conftest import MOCK_DEFAULT_CONFIG  # pyrefly: ignore[missing-import]
 from trackbear_cli import config as config
 
 
