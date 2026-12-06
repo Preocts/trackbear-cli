@@ -44,7 +44,7 @@ dev = [
 homepage = "https://github.com/Preocts/trackbear-cli"
 
 [project.scripts]
-tb = "trackbear_cli.main:main"
+tb = "trackbear_cli.__main__:main"
 
 [tool.hatch.version]
 source = "vcs"
