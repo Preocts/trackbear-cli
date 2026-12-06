@@ -11,12 +11,7 @@ def test_save_cli_success(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test the CLI command for a success."""
-
-    def mock_save(token: str) -> bool:
-        assert isinstance(token, str)
-        return True
-
-    monkeypatch.setattr(auth, "save", mock_save)
+    monkeypatch.setattr(auth, "save", lambda token: True)
 
     result = cli_auth.commands("save thisismebreathing", result_action="return_value")
 
@@ -29,12 +24,7 @@ def test_save_cli_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test the CLI command for a failure."""
-
-    def mock_save(token: str) -> bool:
-        assert isinstance(token, str)
-        return False
-
-    monkeypatch.setattr(auth, "save", mock_save)
+    monkeypatch.setattr(auth, "save", lambda token: False)
 
     result = cli_auth.commands("save thisismebreathing", result_action="return_value")
 

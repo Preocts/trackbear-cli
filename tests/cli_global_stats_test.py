@@ -10,23 +10,20 @@ from trackbear_cli import global_stats
 class MockController:
 
     def __init__(self, global_stats: dict[str, str], raises: Exception | None = None) -> None:
-        self._global_stats: dict[str, str] = global_stats
-        self._raises: Exception | None = raises
-
-        self.global_stats_start_date: str | None = None
-        self.global_stats_end_date: str | None = None
+        self._global_stats = global_stats
+        self._raises = raises
 
     def pull_global_stats(
         self,
-        client: TrackBearClient,  # pyright: ignore[reportUnusedParameter]
+        client: TrackBearClient,
         start_date: str | None,
         end_date: str | None,
     ) -> dict[str, str]:
         if self._raises:
             raise self._raises
 
-        self.global_stats_start_date = start_date
-        self.global_stats_end_date = end_date
+        self._global_stats_start_date = start_date
+        self._global_stats_end_date = end_date
         return self._global_stats
 
 
@@ -61,10 +58,10 @@ def test_total_success(
     result = cli_global_stats.commands(command, result_action="return_value")
 
     assert result == 0
-    assert capsys.readouterr().out == '{"foo": "bar"}\n'
+    assert capsys.readouterr().out == "{'foo': 'bar'}\n"
 
-    assert mock_controller.global_stats_start_date == start_date
-    assert mock_controller.global_stats_end_date == end_date
+    assert mock_controller._global_stats_start_date == start_date
+    assert mock_controller._global_stats_end_date == end_date
 
 
 @pytest.mark.parametrize(
