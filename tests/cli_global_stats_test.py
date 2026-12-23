@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-from trackbear_api import TrackBearClient
 
 from trackbear_cli import cli_global_stats
 from trackbear_cli import global_stats
@@ -15,10 +14,12 @@ class MockController:
 
     def pull_global_stats(
         self,
-        client: TrackBearClient,
+        client: object,
         start_date: str | None,
         end_date: str | None,
     ) -> dict[str, str]:
+        assert hasattr(client, "list")
+
         if self._raises:
             raise self._raises
 
