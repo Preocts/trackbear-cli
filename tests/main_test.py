@@ -15,7 +15,7 @@ def test_main(capsys: pytest.CaptureFixture[str]) -> None:
     assert output.out.startswith(expected_start)
 
 
-def test_main_error(capsys: pytest.CaptureFixture[str]) -> None:
+def test_main_error() -> None:
     """Test the primary entry of the CLI."""
     with pytest.raises(SystemExit):
         main.main(["invalid command"])
